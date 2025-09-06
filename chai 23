@@ -1,0 +1,72 @@
+def get_positive_int(prompt="How many customers? "):
+    """Ensure user enters a valid positive integer"""
+    while True:
+        try:
+            n = int(input(prompt).strip())
+            if n <= 0:
+                print("Please enter a number greater than 0.")
+                continue
+            return n
+        except ValueError:
+            print("Only numbers are allowed (e.g., 1, 2, 3).")
+
+
+def get_sugar_choice(cust_no: int) -> str:
+    """Ask sugar preference for each customer"""
+    print(f"\nCustomer {cust_no}, please choose sugar preference:")
+    print("1. No sugar")
+    print("2. Less sugar")
+    print("3. Normal sugar")
+
+    while True:
+        choice = input("Enter choice (1/2/3): ").strip()
+        if choice == "1":
+            return "no"
+        elif choice == "2":
+            return "less"
+        elif choice == "3":
+            return "normal"
+        else:
+            print("Invalid choice! Please select 1, 2, or 3.")
+
+
+def print_steps_for_customer(cust_no: int, sugar_pref: str):
+    """Print tea-making steps for a given customer with sugar preference"""
+    print(f"\n— For Customer {cust_no} —")
+    steps = [
+        "Place a pan on low medium flame.",
+        "Add 1/2 cup of water.",
+        "Add 1 teaspoon of tea leaves, boil for 2 min.",
+        "Add 1 cup of milk."
+    ]
+
+    # Add sugar step based on preference
+    if sugar_pref == "no":
+        steps.append("Skip adding sugar (No sugar tea).")
+    elif sugar_pref == "less":
+        steps.append("Add 1 teaspoon of sugar (Less sugar).")
+    else:
+        steps.append("Add 2 teaspoons of sugar (Normal sugar).")
+
+    # Remaining steps
+    steps.extend([
+        "Let it simmer for 2-5 min on low flame.",
+        "Pour into a cup and serve."
+    ])
+
+    for i, step in enumerate(steps, start=1):
+        print(f"Step {i}: {step}")
+
+
+def main():
+    print("=== Tea Making Process (Step-by-step) ===")
+    n = get_positive_int("Enter number of customers: ")
+    print("\nNote: Quantities are given 'per cup'. Each customer can choose sugar preference.")
+
+    for cust in range(1, n + 1):
+        sugar_pref = get_sugar_choice(cust)
+        print_steps_for_customer(cust, sugar_pref)
+
+
+if __name__ == "__main__":
+    main()
